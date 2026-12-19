@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="880" height="330" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker>
+  </defs>
+  <rect x="1" y="1" width="878" height="328" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="30" y="36" font-size="16" font-weight="600" fill="#1f2328">formatHunk: number the lines, remember which ones accept comments</text>
+
+  <text x="30" y="72" font-size="13" fill="#57606a">parse-diff gives (hunk.changes)</text>
+  <text x="380" y="72" font-size="13" fill="#57606a">text sent to the LLM</text>
+  <text x="690" y="72" font-size="13" fill="#57606a">valid[] (commentable)</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1f2328">
+    <rect x="30" y="86" width="290" height="44" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="42" y="105">type: normal  ln2: 10</text>
+    <text x="42" y="122">&#160;const a = 1;</text>
+    <rect x="30" y="140" width="290" height="44" rx="6" fill="#ffebe9" stroke="#ff8182"/>
+    <text x="42" y="159">type: del</text>
+    <text x="42" y="176">-const b = 2;</text>
+    <rect x="30" y="194" width="290" height="44" rx="6" fill="#dafbe1" stroke="#4ac26b"/>
+    <text x="42" y="213">type: add  ln: 11</text>
+    <text x="42" y="230">+const b = 3;</text>
+
+    <rect x="380" y="86" width="250" height="44" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="392" y="113">10&#160;&#160;&#160;const a = 1;</text>
+    <rect x="380" y="140" width="250" height="44" rx="6" fill="#ffebe9" stroke="#ff8182"/>
+    <text x="392" y="167">&#160;&#160;&#160;&#160;- const b = 2;</text>
+    <rect x="380" y="194" width="250" height="44" rx="6" fill="#dafbe1" stroke="#4ac26b"/>
+    <text x="392" y="221">11 + const b = 3;</text>
+  </g>
+
+  <line x1="322" y1="108" x2="378" y2="108" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="322" y1="162" x2="378" y2="162" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="322" y1="216" x2="378" y2="216" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <line x1="632" y1="108" x2="688" y2="108" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="632" y1="162" x2="688" y2="162" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="632" y1="216" x2="688" y2="216" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="692" y="113" font-size="13" fill="#1f2328">yes: push 10 (ln2)</text>
+  <text x="692" y="167" font-size="13" fill="#1f2328">no: not in new file</text>
+  <text x="692" y="221" font-size="13" fill="#1f2328">yes: push 11 (ln)</text>
+
+  <text x="30" y="272" font-size="13" fill="#1f2328">Returns <tspan font-family="ui-monospace, Menlo, Consolas, monospace">{ text: "@@ ...\n10 ...\n...", valid: [10, 11] }</tspan></text>
+  <text x="30" y="298" font-size="12" fill="#57606a">The LLM can now say "problem on line 11", and valid[] lets us drop any comment that points at a line GitHub would reject.</text>
+</svg>

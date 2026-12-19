@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker>
+  </defs>
+  <rect x="1" y="1" width="878" height="398" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="30" y="36" font-size="16" font-weight="600" fill="#1f2328">Git hunks in, LLM-sized chunks out (limit: 150 lines)</text>
+
+  <text x="30" y="68" font-size="13" fill="#57606a">What git gives us (hunks)</text>
+  <text x="480" y="68" font-size="13" fill="#57606a">What buildChunks returns (chunks)</text>
+
+  <text x="30" y="92" font-size="13" font-weight="600" fill="#1f2328">app.js</text>
+  <rect x="30" y="100" width="200" height="44" rx="6" fill="#ddf4ff" stroke="#54aeff"/>
+  <text x="130" y="127" font-size="13" text-anchor="middle" fill="#1f2328">hunk 1 · 80 lines</text>
+  <rect x="30" y="154" width="200" height="44" rx="6" fill="#ddf4ff" stroke="#54aeff"/>
+  <text x="130" y="181" font-size="13" text-anchor="middle" fill="#1f2328">hunk 2 · 50 lines</text>
+  <rect x="30" y="208" width="200" height="44" rx="6" fill="#ddf4ff" stroke="#54aeff"/>
+  <text x="130" y="235" font-size="13" text-anchor="middle" fill="#1f2328">hunk 3 · 60 lines</text>
+
+  <text x="30" y="282" font-size="13" font-weight="600" fill="#1f2328">utils.js</text>
+  <rect x="30" y="290" width="200" height="44" rx="6" fill="#fff8c5" stroke="#d4a72c"/>
+  <text x="130" y="317" font-size="13" text-anchor="middle" fill="#1f2328">hunk 1 · 20 lines</text>
+
+  <line x1="232" y1="122" x2="478" y2="122" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="232" y1="176" x2="478" y2="176" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="232" y1="230" x2="478" y2="230" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="232" y1="312" x2="478" y2="312" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="480" y="100" width="370" height="98" rx="8" fill="#dafbe1" stroke="#4ac26b"/>
+  <text x="665" y="144" font-size="14" font-weight="600" text-anchor="middle" fill="#1f2328">chunk 1 · app.js</text>
+  <text x="665" y="166" font-size="13" text-anchor="middle" fill="#1f2328">hunk 1 + hunk 2 = 130 / 150 lines</text>
+
+  <rect x="480" y="208" width="370" height="44" rx="8" fill="#dafbe1" stroke="#4ac26b"/>
+  <text x="665" y="226" font-size="14" font-weight="600" text-anchor="middle" fill="#1f2328">chunk 2 · app.js</text>
+  <text x="665" y="243" font-size="12" text-anchor="middle" fill="#1f2328">hunk 3 = 60 lines (130 + 60 = 190 &gt; 150)</text>
+
+  <rect x="480" y="290" width="370" height="44" rx="8" fill="#fff8c5" stroke="#d4a72c"/>
+  <text x="665" y="308" font-size="14" font-weight="600" text-anchor="middle" fill="#1f2328">chunk 3 · utils.js</text>
+  <text x="665" y="325" font-size="12" text-anchor="middle" fill="#1f2328">chunks never mix files</text>
+
+  <text x="30" y="372" font-size="12" fill="#57606a">parse-diff calls hunks "file.chunks". In this repo, a "chunk" always means the grouped unit sent to the LLM. A hunk is never split.</text>
+</svg>
